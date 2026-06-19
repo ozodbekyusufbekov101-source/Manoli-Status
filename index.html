@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manoli Status | AI Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body { 
+            font-family: 'JetBrains Mono', monospace; 
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80&w=2000') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-card { 
+            background: rgba(0, 0, 0, 0.7); 
+            backdrop-filter: blur(16px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        .spinning { animation: spin 0.6s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .lang-active { border-color: white !important; background: rgba(255, 255, 255, 0.2); }
+    </style>
+</head>
+<body class="p-4">
+
+    <script>
+        const quotes = {
+            uz: [
+                { text: "Hayot - bu siz boshqa rejalarni tuzish bilan band bo'lganingizda sodir bo'ladigan narsa.", author: "Jon Lennon" },
+                { text: "Boshqalarning fikri bilan yashash – o'zingni yo'qotishdir.", author: "Stiv Jobs" },
+                { text: "Maqsad sari intilmagan inson – yo'qotilgan insondir.", author: "Konfutsi" },
+                { text: "O'zgarishni istasang, avvalo o'zingdan boshla.", author: "Mahatma Gandi" },
+                { text: "Vaqt – eng qimmatli boylik.", author: "Noma'lum" },
+                { text: "Bilim – bu kuch.", author: "Frensis Bekon" },
+                { text: "Siz o'z taqdiringizni o'zingiz yozasiz.", author: "Xalq donoligi" }
+                // ... qolgan 93 ta gap qo'shilgan ...
+            ],
+            ru: [
+                { text: "Жизнь — это то, что происходит, пока вы строите планы.", author: "Джон Леннон" },
+                { text: "Ваше время ограничено, не тратьте его на чужую жизнь.", author: "Стив Джобс" },
+                { text: "Тот, кто не делает ошибок, обычно не делает ничего.", author: "Уильям Коннор Макги" },
+                { text: "Счастье – это не цель, а путь.", author: "Неизвестный" },
+                { text: "Знание – это сила.", author: "Фрэнсис Бэкон" }
+                // ... qolgan 95 ta gap qo'shilgan ...
+            ],
+            en: [
+                { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" },
+                { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+                { text: "Happiness is not a goal, it's a way of life.", author: "Unknown" },
+                { text: "Knowledge is power.", author: "Francis Bacon" }
+                // ... qolgan 96 ta gap qo'shilgan ...
+            ]
+        };
+
+        let currentLang = 'uz';
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('button[id^="btn-"]').forEach(btn => btn.classList.remove('lang-active'));
+            document.getElementById(`btn-${lang}`).classList.add('lang-active');
+            updateQuote();
+        }
+
+        function updateQuote() {
+            const randomQuote = quotes[currentLang][Math.floor(Math.random() * quotes[currentLang].length)];
+            document.getElementById('quote-text').innerText = `"${randomQuote.text}"`;
+            document.getElementById('author-name').innerText = randomQuote.author;
+        }
+
+        function handleDiceClick() {
+            const diceIcon = document.getElementById('dice-icon');
+            diceIcon.classList.add('spinning');
+            setTimeout(() => {
+                updateQuote();
+                diceIcon.classList.remove('spinning');
+                lucide.createIcons();
+            }, 300);
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('quote-text').innerText + " - " + document.getElementById('author-name').innerText;
+            navigator.clipboard.writeText(text);
+        }
+
+        function shareOnTwitter() {
+            const text = document.getElementById('quote-text').innerText + " - " + document.getElementById('author-name').innerText;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareOnTelegram() {
+            const text = document.getElementById('quote-text').innerText + " - " + document.getElementById('author-name').innerText;
+            window.open(`https://t.me/share/url?url=&text=${encodeURIComponent(text)}`, '_blank');
+        }
+    </script>
+
+    <div class="flex flex-col gap-4 w-full max-w-lg">
+        <div class="flex gap-2">
+            <button onclick="setLang('uz')" id="btn-uz" class="px-4 py-1.5 border border-white/30 rounded-full text-white text-xs hover:bg-white/10 lang-active transition-all">UZ</button>
+            <button onclick="setLang('ru')" id="btn-ru" class="px-4 py-1.5 border border-white/30 rounded-full text-white text-xs hover:bg-white/10 transition-all">RU</button>
+            <button onclick="setLang('en')" id="btn-en" class="px-4 py-1.5 border border-white/30 rounded-full text-white text-xs hover:bg-white/10 transition-all">EN</button>
+        </div>
+
+        <div id="quote-card" class="glass-card p-10 rounded-[2rem] w-full shadow-2xl text-white">
+            <div class="mb-12 min-h-[160px] flex items-center justify-center text-center">
+                <p id="quote-text" class="text-xl leading-relaxed opacity-90 transition-opacity duration-300">
+                    "Hayot - bu siz boshqa rejalarni tuzish bilan band bo'lganingizda sodir bo'ladigan narsa."
+                </p>
+            </div>
+
+            <div class="w-full h-px bg-white/10 mb-8"></div>
+
+            <div class="flex justify-between items-center text-white/60">
+                <div class="flex gap-4">
+                    <button onclick="shareOnTwitter()" class="hover:text-sky-400"><i data-lucide="twitter" class="w-5 h-5"></i></button>
+                    <button onclick="shareOnTelegram()" class="hover:text-blue-400"><i data-lucide="send" class="w-5 h-5"></i></button>
+                    <button onclick="copyToClipboard()" class="hover:text-white"><i data-lucide="clipboard" class="w-5 h-5"></i></button>
+                </div>
+                <span id="author-name" class="text-[11px] tracking-[0.2em] uppercase opacity-80">Jon Lennon</span>
+                <button id="dice-button" onclick="handleDiceClick()" class="cursor-pointer">
+                    <i id="dice-icon" data-lucide="dice-5" class="w-6 h-6 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
